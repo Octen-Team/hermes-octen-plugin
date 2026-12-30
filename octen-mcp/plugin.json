@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "octen-mcp",
+  "version": "0.1.0",
+  "description": "All of Octen's hosted MCP tools for Hermes: web, news, company, place, image, video, and design search, page extraction, Search Agent, and monitors.",
+  "author": {
+    "name": "Octen",
+    "email": "support@octen.ai",
+    "url": "https://octen.ai"
+  },
+  "homepage": "https://github.com/Octen-Team/hermes-octen-plugin/tree/main/octen-mcp",
+  "repository": "https://github.com/Octen-Team/hermes-octen-plugin",
+  "license": "MIT",
+  "keywords": ["octen", "mcp", "web search", "news search", "research", "extract", "monitor"]
+}

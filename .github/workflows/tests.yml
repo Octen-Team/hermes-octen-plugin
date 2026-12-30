@@ -42,3 +42,28 @@ jobs:
         run: |
           "$HERMES_PYTHON" -m hermes_cli.main plugins validate "$GITHUB_WORKSPACE/plugin" --json
           "$HERMES_PYTHON" -m hermes_cli.main plugins doctor "$GITHUB_WORKSPACE/plugin" --ci
+
+  mcp-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          path: plugin
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: NousResearch/hermes-agent
+          ref: d8778557d325ba4ad5c7da02ec9717c7e7b72e66 # v1.1.2
+          path: hermes
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.14'
+      - name: Validate the portable MCP package
+        env:
+          HERMES_HOME: ${{ runner.temp }}/hermes-test-profile
+        run: |
+          python -m venv "$RUNNER_TEMP/hermes-test-venv"
+          "$RUNNER_TEMP/hermes-test-venv/bin/python" -m pip install -e "$GITHUB_WORKSPACE/hermes[mcp]"
+          "$RUNNER_TEMP/hermes-test-venv/bin/python" -m hermes_cli.main plugins validate "$GITHUB_WORKSPACE/plugin/octen-mcp" --json
