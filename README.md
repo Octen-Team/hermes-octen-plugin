@@ -4,6 +4,8 @@ Use [Octen](https://octen.ai) as the backend for Hermes' existing `web_search` a
 
 This is a standalone [Hermes web-search provider plugin](https://hermes-agent.nousresearch.com/docs/developer-guide/web-search-provider-plugin), using the same provider interface as Exa and Tavily. It does not add tool names or modify Hermes core.
 
+For all of Octen's MCP tools, including news, company, and image search, Search Agent, and monitors, see the separate [Octen MCP plugin](octen-mcp/README.md) in this repository.
+
 ## Install and configure
 
 Requires a current Hermes installation with web-search provider plugins, Python 3.11 or newer, and an Octen API key. The plugin uses `httpx`, already included in Hermes.
